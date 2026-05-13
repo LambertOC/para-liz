@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Un jardín para ti, Liz 🌷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-body tulip-body">
+  <!-- Menú hamburguesa -->
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <nav class="nav-drawer" id="navDrawer">
+    <div class="nav-drawer-header">
+      <div class="nav-drawer-title">✨ Para Liz 💖</div>
+      <div class="nav-drawer-subtitle">Navega entre las páginas</div>
+    </div>
+    <ul class="nav-menu">
+    <li>
+      <a href="index.html">
+        <span class="nav-menu-icon"><i class="fas fa-home"></i></span>
+        🏠 Inicio
+      </a>
+    </li>
+    <li>
+      <a href="pregunta.html">
+        <span class="nav-menu-icon"><i class="fas fa-question-circle"></i></span>
+        💭 La pregunta
+      </a>
+    </li>
+    <li>
+      <a href="carta.html">
+        <span class="nav-menu-icon"><i class="fas fa-envelope-heart"></i></span>
+        💌 Mi carta
+      </a>
+    </li>
+    <li>
+      <a href="final.html">
+        <span class="nav-menu-icon"><i class="fas fa-stars"></i></span>
+        🌌 Para siempre
+      </a>
+    </li>
+    <li>
+      <a href="tulipanes.html" class="active">
+        <span class="nav-menu-icon"><i class="fas fa-seedling"></i></span>
+        🌷 Tu jardín
+      </a>
+    </li>
+    </ul>
+    <div class="nav-drawer-footer">Hecho con todo el cariño 🌸</div>
+  </nav>
+
+
+  <div class="garden-bg" id="gardenBg"></div>
+  <div class="petals-container" id="petalsContainer"></div>
+
+  <div class="music-control-wrapper">
+    <button id="musicToggle" class="music-btn" aria-label="Pausar o reproducir música">
+      <i class="fas fa-music"></i>
+    </button>
+    <span class="music-text">✨ Esto es para ti, bonita 💖 ✨</span>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <main id="app">
+    <section class="tab-section active">
+      <div class="tab-content tulip-content">
+
+        <div class="tulip-message glass">
+          <h2 class="tulip-title">Un jardín solo para ti, Liz 🌷</h2>
+          <p class="tulip-subtitle">Toca cada flor para descubrir lo que siento ✨</p>
+          <div class="divider flower-divider">
+            <span>🌷</span><span>💕</span><span>🌷</span>
+          </div>
+        </div>
+
+        <!-- Jardín principal -->
+        <div class="garden-scene">
+          <!-- Cielo + tierra como fondo completo -->
+          <div class="garden-sky"></div>
+
+          <!-- Zona de tulipanes encima de la tierra -->
+          <div class="garden-content">
+            <!-- Los tulipanes SVG van aquí -->
+            <div class="tulips-garden" id="tulipsGarden"></div>
+
+            <!-- Tierra y pasto -->
+            <div class="garden-ground">
+              <div class="grass-row"></div>
+            </div>
+          </div>
+
+          <!-- Maceta decorativa -->
+          <div class="flower-pot">
+            <div class="pot-rim"></div>
+            <div class="pot-body">
+              <span class="pot-text">Para Liz 💖</span>
+            </div>
+            <div class="pot-base"></div>
+          </div>
+        </div>
+
+        <!-- Mensaje dinámico -->
+        <div class="tulip-messages">
+          <p class="flower-message" id="flowerMessage">
+            🌷 Toca una flor para descubrir algo especial...
+          </p>
+        </div>
+
+        <!-- Botones -->
+        <div class="garden-buttons">
+          <button class="btn-elegant grow-btn" id="growTulips">
+            <i class="fas fa-seedling"></i> Más flores <i class="fas fa-seedling"></i>
+          </button>
+          <button class="btn-elegant water-btn" id="waterTulips">
+            <i class="fas fa-tint"></i> Regar con amor <i class="fas fa-tint"></i>
+          </button>
+        </div>
+
+        <button class="btn-elegant back-btn" id="goBackToFinal">
+          <i class="fas fa-arrow-left"></i> Volver <i class="fas fa-star"></i>
+        </button>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

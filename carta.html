@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Una carta para ti 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-body">
+  <!-- Menú hamburguesa -->
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <nav class="nav-drawer" id="navDrawer">
+    <div class="nav-drawer-header">
+      <div class="nav-drawer-title">✨ Para Liz 💖</div>
+      <div class="nav-drawer-subtitle">Navega entre las páginas</div>
+    </div>
+    <ul class="nav-menu">
+    <li>
+      <a href="index.html">
+        <span class="nav-menu-icon"><i class="fas fa-home"></i></span>
+        🏠 Inicio
+      </a>
+    </li>
+    <li>
+      <a href="pregunta.html">
+        <span class="nav-menu-icon"><i class="fas fa-question-circle"></i></span>
+        💭 La pregunta
+      </a>
+    </li>
+    <li>
+      <a href="carta.html" class="active">
+        <span class="nav-menu-icon"><i class="fas fa-envelope-heart"></i></span>
+        💌 Mi carta
+      </a>
+    </li>
+    <li>
+      <a href="final.html">
+        <span class="nav-menu-icon"><i class="fas fa-stars"></i></span>
+        🌌 Para siempre
+      </a>
+    </li>
+    <li>
+      <a href="tulipanes.html">
+        <span class="nav-menu-icon"><i class="fas fa-seedling"></i></span>
+        🌷 Tu jardín
+      </a>
+    </li>
+    </ul>
+    <div class="nav-drawer-footer">Hecho con todo el cariño 🌸</div>
+  </nav>
+
+
+  <div class="particles-container" id="particlesContainer"></div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="music-control-wrapper">
+    <button id="musicToggle" class="music-btn" aria-label="Pausar o reproducir música">
+      <i class="fas fa-music"></i>
+    </button>
+    <span class="music-text">✨ Esto es para ti, bonita 💖 ✨</span>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <main id="app">
+    <section class="tab-section active">
+      <div class="tab-content">
+        <div class="letter-container">
+
+          <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope-shadow"></div>
+            <div class="envelope" id="envelope">
+              <div class="wax-seal" id="waxSeal">
+                <i class="fas fa-heart"></i>
+              </div>
+              <div class="envelope-flap" id="envelopeFlap">
+                <div class="flap-pattern">
+                  <i class="fas fa-heart"></i>
+                  <i class="fas fa-heart"></i>
+                  <i class="fas fa-heart"></i>
+                </div>
+              </div>
+              <div class="envelope-body">
+                <div class="envelope-texture"></div>
+                <div class="letter" id="letter">
+                  <div class="letter-paper">
+                    <div class="letter-header">
+                      <span class="letter-date">Para la persona más especial de mi mundo...</span>
+                    </div>
+                    <div class="letter-content">
+                      <p class="carta-text">
+                        <span class="drop-cap">Q</span>uerida Liz,
+                      </p>
+                      <p class="carta-text">
+                        Hay personas que llegan sin avisar y, sin darte cuenta, se convierten en parte de los mejores momentos de tu vida. Tú eres una de esas personas.
+                      </p>
+                      <p class="carta-text">
+                        Conocerte, aunque haya sido de forma virtual, ha sido uno de los regalos más inesperados y bonitos que me ha dado la vida últimamente. En cada conversación descubro algo nuevo de ti que me hace admirarte más.
+                      </p>
+                      <p class="carta-text">
+                        Me encanta tu forma de ser: auténtica, especial, con esa luz que no necesita esfuerzo porque simplemente sale de ti. Me encanta que puedas transmitirme calma con tan solo estar, que tus palabras lleguen justo cuando las necesito y que tu presencia, incluso a distancia, se sienta tan cercana y tan real.
+                      </p>
+                      <p class="carta-text">
+                        Quiero que sepas que eres de esas personas que marcan. De esas que hacen que los días grises sean un poco más llevadera. De esas que, sin proponérselo, se vuelven importantes de verdad.
+                      </p>
+                      <p class="carta-text">
+                        Gracias por cada risa, por cada mensaje, por cada momento compartido. Gracias por ser tan increíblemente tú. Este mundo es más bonito porque tú estás en él, Liz.
+                      </p>
+                      <p class="carta-text">
+                        Espero que al leer esto sientas aunque sea una pequeña parte de todo lo que me haces sentir a mí.
+                      </p>
+                      <p class="carta-text signature">
+                        Con todo el cariño del mundo,<br>
+                        <span class="signature-name">Alguien que te admira profundamente ✨💖</span>
+                      </p>
+                    </div>
+                    <div class="letter-footer">
+                      <span>💕</span>
+                      <span>🌸</span>
+                      <span>✨</span>
+                      <span>🌸</span>
+                      <span>💕</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="envelope-details">
+                  <span class="stamp">💮</span>
+                  <div class="address-line">Para: Liz 💖</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="instruction-text">
+            <i class="fas fa-hand-pointer"></i> Toca el sobre para abrirlo <i class="fas fa-hand-pointer"></i>
+          </p>
+
+          <button class="btn-elegant continue-to-final" id="continueToFinal" style="display:none;">
+            <i class="fas fa-star"></i> Continuar <i class="fas fa-star"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

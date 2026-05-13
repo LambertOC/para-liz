@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Una pregunta para ti 💖</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-body">
+  <!-- Menú hamburguesa -->
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <nav class="nav-drawer" id="navDrawer">
+    <div class="nav-drawer-header">
+      <div class="nav-drawer-title">✨ Para Liz 💖</div>
+      <div class="nav-drawer-subtitle">Navega entre las páginas</div>
+    </div>
+    <ul class="nav-menu">
+    <li>
+      <a href="index.html">
+        <span class="nav-menu-icon"><i class="fas fa-home"></i></span>
+        🏠 Inicio
+      </a>
+    </li>
+    <li>
+      <a href="pregunta.html" class="active">
+        <span class="nav-menu-icon"><i class="fas fa-question-circle"></i></span>
+        💭 La pregunta
+      </a>
+    </li>
+    <li>
+      <a href="carta.html">
+        <span class="nav-menu-icon"><i class="fas fa-envelope-heart"></i></span>
+        💌 Mi carta
+      </a>
+    </li>
+    <li>
+      <a href="final.html">
+        <span class="nav-menu-icon"><i class="fas fa-stars"></i></span>
+        🌌 Para siempre
+      </a>
+    </li>
+    <li>
+      <a href="tulipanes.html">
+        <span class="nav-menu-icon"><i class="fas fa-seedling"></i></span>
+        🌷 Tu jardín
+      </a>
+    </li>
+    </ul>
+    <div class="nav-drawer-footer">Hecho con todo el cariño 🌸</div>
+  </nav>
+
+
+  <!-- Partículas de fondo -->
+  <div class="particles-container" id="particlesContainer"></div>
+  
+  <!-- Corazones flotantes -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- Control de música -->
+  <div class="music-control-wrapper">
+    <button id="musicToggle" class="music-btn" aria-label="Pausar o reproducir música">
+      <i class="fas fa-music"></i>
+    </button>
+    <span class="music-text">✨ Esto es para ti, bonita 💖 ✨</span>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <main id="app">
+    <section class="tab-section active">
+      <div class="tab-content">
+        <div class="question-box glass">
+          <div class="heart-icon-large">
+            <i class="fas fa-heart heartbeat"></i>
+          </div>
+          
+          <h2 class="question-title">
+            ¿Estás lista para saber lo especial que eres para mí, Liz?
+          </h2>
+          
+          <div class="buttons-row">
+            <button id="yesBtn" class="btn-elegant yes-btn">
+              <i class="fas fa-check-circle"></i> Sí 💖
+            </button>
+            <button id="noBtn" class="btn-elegant no-btn">
+              <i class="fas fa-times-circle"></i> No 😶
+            </button>
+          </div>
+          
+          <div class="tiny-hearts" id="tinyHeartsContainer"></div>
+          
+          <p class="hint-message">✨ Prometo que será bonito ✨</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1661 @@
+/* =============================================
+   style.css - Diseño romántico completo
+   Moderno, aesthetic, responsive y emocional
+   ============================================= */
+
+/* --- Variables globales --- */
+:root {
+  /* Paleta de colores románticos */
+  --bg-warm: #fbe9f0;
+  --bg-soft: #fef5f7;
+  --rose-light: #fce4ec;
+  --rose: #f8c8d8;
+  --rose-medium: #f0b8c8;
+  --rose-dark: #e8a0b0;
+  --coral: #f4acb7;
+  --blush: #ffe4e9;
+  --pink-soft: #fcd5e2;
+  
+  /* Colores de texto */
+  --text-dark: #4a3b3c;
+  --text-medium: #6d5d5e;
+  --text-soft: #8b7b7c;
+  --text-rose: #9c4b5c;
+  --text-warm: #aa4b5e;
+  
+  /* Efectos glass */
+  --glass-bg: rgba(255, 248, 250, 0.55);
+  --glass-bg-strong: rgba(255, 248, 250, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-border-strong: rgba(255, 255, 255, 0.9);
+  
+  /* Sombras */
+  --shadow-soft: 0 8px 25px rgba(180, 120, 130, 0.12);
+  --shadow-medium: 0 15px 35px rgba(180, 120, 130, 0.18);
+  --shadow-strong: 0 20px 45px rgba(180, 120, 130, 0.25);
+  --shadow-glow: 0 0 25px rgba(255, 182, 193, 0.4);
+  --shadow-glow-strong: 0 0 40px rgba(255, 182, 193, 0.6);
+  
+  /* Tipografía */
+  --font-romantic: 'Cormorant Garamond', serif;
+  --font-modern: 'Quicksand', sans-serif;
+  --font-script: 'Dancing Script', cursive;
+  
+  /* Animaciones */
+  --transition-fast: 0.25s ease;
+  --transition-medium: 0.4s ease;
+  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  
+  /* Bordes */
+  --radius-small: 12px;
+  --radius-medium: 20px;
+  --radius-large: 32px;
+  --radius-xl: 48px;
+}
+
+/* --- Reset y base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-modern);
+  background: linear-gradient(145deg, #fce4ec 0%, #f8d5e0 35%, #fdeff2 70%, #fef5f7 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+  color: var(--text-dark);
+  padding: 1rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.page-body {
+  background: linear-gradient(145deg, #fce4ec 0%, #f8d5e0 35%, #fdeff2 70%, #fef5f7 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.tulip-body {
+  background: linear-gradient(180deg, #e8f5e9 0%, #f1f8e9 30%, #fef5f7 100%);
+}
+
+/* --- Partículas de fondo --- */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-particle {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.25;
+  animation: floatParticle 8s infinite ease-in-out;
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+
+/* --- Corazones flotantes --- */
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  animation: floatHeart 6s ease-in infinite;
+  font-size: 20px;
+  opacity: 0;
+}
+
+/* --- Control de música --- */
+.music-control-wrapper {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 12px 20px;
+  border-radius: 50px;
+  box-shadow: var(--shadow-soft);
+  z-index: 1000;
+  border: 1px solid var(--glass-border);
+  font-size: 0.9rem;
+  transition: var(--transition-medium);
+  flex-wrap: wrap;
+}
+
+.music-control-wrapper:hover {
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-2px);
+}
+
+.music-btn {
+  background: linear-gradient(135deg, #ffe4ec, #fcd5e2);
+  border: none;
+  font-size: 1.3rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-bounce);
+  box-shadow: 0 4px 15px rgba(255, 140, 157, 0.3);
+  color: var(--text-rose);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.music-btn:hover {
+  background: #ffd0db;
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 140, 157, 0.45);
+}
+
+.music-btn:active {
+  transform: scale(0.95);
+}
+
+.music-text {
+  font-weight: 500;
+  color: #b15466;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* --- Contenedor principal --- */
+#app {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+.tab-section {
+  width: 100%;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.tab-section.active {
+  display: block;
+}
+
+.tab-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 1rem;
+  width: 100%;
+}
+
+/* --- Efecto Glass --- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-large);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--shadow-medium);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  max-width: 550px;
+  width: 100%;
+  animation: softGlow 3s infinite alternate;
+  transition: var(--transition-medium);
+}
+
+.glass:hover {
+  box-shadow: var(--shadow-strong);
+}
+
+/* --- Iconos decorativos --- */
+.moon-icon {
+  font-size: 2.5rem;
+  color: #d4a373;
+  margin-bottom: 0.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.heart-icon-large {
+  font-size: 3rem;
+  color: var(--coral);
+  margin-bottom: 1rem;
+}
+
+.heartbeat {
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+/* --- Títulos --- */
+.title {
+  font-family: var(--font-romantic);
+  font-size: 3.2rem;
+  font-weight: 500;
+  color: var(--text-warm);
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(255, 182, 193, 0.3);
+}
+
+.sparkle {
+  display: inline-block;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.question-title {
+  font-family: var(--font-romantic);
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  color: var(--text-rose);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.final-title {
+  font-family: var(--font-romantic);
+  font-size: 2.8rem;
+  color: var(--text-warm);
+  margin-bottom: 0.5rem;
+}
+
+.tulip-title {
+  font-family: var(--font-romantic);
+  font-size: 2.4rem;
+  color: #5c8a5e;
+  margin-bottom: 0.5rem;
+}
+
+.tulip-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+/* --- Divisores --- */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 1.2rem 0;
+  color: var(--rose-dark);
+  font-size: 0.8rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose), transparent);
+}
+
+.star-divider {
+  color: #d4a373;
+  font-size: 1rem;
+}
+
+.star-divider::before,
+.star-divider::after {
+  background: linear-gradient(90deg, transparent, #d4a373, transparent);
+}
+
+.flower-divider {
+  color: #e8a0b0;
+}
+
+/* --- Textos --- */
+.intro-text {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: var(--text-medium);
+  margin-bottom: 2rem;
+}
+
+.hint-message {
+  margin-top: 1.5rem;
+  color: var(--text-soft);
+  font-style: italic;
+  font-size: 0.95rem;
+  animation: fadeIn 2s ease;
+}
+
+.instruction-text {
+  margin-top: 20px;
+  color: #b3848b;
+  font-style: italic;
+  font-size: 0.95rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* --- Botones elegantes --- */
+.btn-elegant {
+  background: linear-gradient(135deg, #fbd5e2, #f7bac9);
+  border: none;
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  font-family: var(--font-modern);
+  font-weight: 600;
+  font-size: 1rem;
+  color: #5a3b42;
+  box-shadow: 0 8px 20px rgba(230, 120, 140, 0.3);
+  cursor: pointer;
+  transition: var(--transition-bounce);
+  letter-spacing: 0.5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-elegant::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-elegant:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-elegant:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 28px rgba(215, 110, 130, 0.4);
+}
+
+.btn-elegant:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.continue-btn {
+  font-size: 1.1rem;
+  padding: 1rem 2.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Botones Sí/No */
+.buttons-row {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, #f4acb7, #f090a0);
+  font-size: 1.2rem;
+  padding: 1rem 2.5rem;
+}
+
+.no-btn {
+  background: linear-gradient(135deg, #e5cfd4, #d5bfc4);
+  font-size: 1.2rem;
+  padding: 1rem 2.5rem;
+  transition: all 0.2s ease;
+}
+
+/* Botones del final */
+.final-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.magic-btn {
+  background: linear-gradient(135deg, #e8d5f5, #d4b8e8);
+}
+
+.tulip-btn {
+  background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+  color: #3e5c3e;
+}
+
+/* Botones del jardín */
+.garden-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+}
+
+.grow-btn {
+  background: linear-gradient(135deg, #a5d6a7, #81c784);
+  color: #2e4a2e;
+}
+
+.water-btn {
+  background: linear-gradient(135deg, #90caf9, #64b5f6);
+  color: #1a3a5c;
+}
+
+.back-btn {
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, #fbd5e2, #f7bac9);
+}
+
+/* --- Corazoncitos flotantes --- */
+.tiny-hearts {
+  margin-top: 20px;
+  min-height: 30px;
+  position: relative;
+}
+
+/* --- Carta mejorada --- */
+.letter-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.envelope-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.envelope-shadow {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  height: 20px;
+  background: rgba(180, 120, 130, 0.2);
+  border-radius: 50%;
+  filter: blur(10px);
+}
+
+.envelope {
+  width: 300px;
+  height: 210px;
+  position: relative;
+  cursor: pointer;
+  perspective: 1200px;
+  transition: var(--transition-medium);
+}
+
+.envelope:hover {
+  transform: translateY(-8px);
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #fae1dd, #f5d0c8);
+  border-radius: 10px 10px 18px 18px;
+  box-shadow: 0 20px 40px rgba(150, 100, 110, 0.3);
+  overflow: visible;
+  border: 2px solid #f0c8c0;
+}
+
+.envelope-texture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,0.1) 5px, rgba(255,255,255,0.1) 10px);
+  border-radius: 10px 10px 18px 18px;
+  pointer-events: none;
+}
+
+/* Solapa */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f5c6cb, #e8b4bc);
+  clip-path: polygon(0 0, 50% 48%, 100% 0);
+  transform-origin: top center;
+  transition: transform 0.8s cubic-bezier(0.68, -0.15, 0.27, 1.15);
+  z-index: 5;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.flap-pattern {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  color: #e8a0b0;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+/* Sello de cera */
+.wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 45px;
+  height: 45px;
+  background: radial-gradient(circle, #e8576b, #c0392b);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  box-shadow: 0 4px 15px rgba(200, 50, 50, 0.4);
+  transition: var(--transition-medium);
+  color: #ffd5d5;
+  font-size: 1.2rem;
+}
+
+.envelope.open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+/* Carta */
+.letter {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  background: #fffef9;
+  border-radius: 8px;
+  transform: translateY(15px);
+  opacity: 0;
+  transition: all 0.7s ease 0.3s;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  overflow-y: auto;
+  z-index: 4;
+}
+
+.envelope.open .letter {
+  transform: translateY(-90px) scale(1.03);
+  opacity: 1;
+  z-index: 10;
+}
+
+.letter-paper {
+  padding: 1.5rem;
+  background: 
+    repeating-linear-gradient(0deg, transparent, transparent 24px, #f0e6e8 24px, #f0e6e8 25px);
+}
+
+.letter-header {
+  text-align: right;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed #e8cfd2;
+}
+
+.letter-date {
+  font-family: var(--font-script);
+  font-size: 0.85rem;
+  color: #b3848b;
+}
+
+.letter-content {
+  font-family: var(--font-romantic);
+  color: #4d3539;
+}
+
+.drop-cap {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-rose);
+  float: left;
+  line-height: 1;
+  margin-right: 5px;
+  margin-top: -5px;
+}
+
+.carta-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 0.8rem;
+  text-align: justify;
+}
+
+.signature {
+  margin-top: 1.5rem;
+  text-align: right;
+  font-style: italic;
+}
+
+.signature-name {
+  font-family: var(--font-script);
+  font-size: 1.3rem;
+  color: var(--text-rose);
+}
+
+.letter-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed #e8cfd2;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-size: 0.9rem;
+}
+
+/* Detalles del sobre */
+.envelope-details {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+
+.stamp {
+  font-size: 1.5rem;
+  opacity: 0.8;
+}
+
+.address-line {
+  font-family: var(--font-script);
+  font-size: 0.8rem;
+  color: #8b6b6b;
+  font-style: italic;
+}
+
+/* Botón continuar en carta */
+.continue-to-final {
+  margin-top: 1rem;
+  animation: fadeInUp 0.5s ease;
+}
+
+/* --- Página final --- */
+.final-glass {
+  background: var(--glass-bg-strong);
+  position: relative;
+}
+
+.constellation-hearts {
+  position: relative;
+  height: 100px;
+  margin-bottom: 1rem;
+}
+
+.star-icon {
+  position: absolute;
+  color: #ffd700;
+  font-size: 0.8rem;
+  animation: twinkleFast 1.5s ease-in-out infinite alternate;
+}
+
+.heart-icon {
+  position: absolute;
+  color: var(--coral);
+  font-size: 1rem;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* Posiciones de constelación */
+.s1 { top: 10%; left: 15%; animation-delay: 0s; }
+.s2 { top: 20%; left: 75%; animation-delay: 0.3s; }
+.s3 { top: 50%; left: 10%; animation-delay: 0.6s; }
+.s4 { top: 55%; left: 85%; animation-delay: 0.9s; }
+.s5 { top: 80%; left: 50%; animation-delay: 1.2s; }
+.h1 { top: 30%; left: 35%; }
+.h2 { top: 40%; left: 60%; animation-delay: 0.7s; }
+.h3 { top: 70%; left: 40%; animation-delay: 1.4s; }
+
+.quote-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 1.5rem 0;
+}
+
+.final-quote {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--text-medium);
+  font-style: italic;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.btn-quote-change {
+  background: none;
+  border: none;
+  color: #d4a373;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: var(--transition-bounce);
+}
+
+.btn-quote-change:hover {
+  transform: rotate(180deg);
+  color: var(--rose-dark);
+}
+
+.counter-container {
+  margin: 1.5rem 0;
+  padding: 1.2rem;
+  background: rgba(255, 220, 220, 0.3);
+  border-radius: var(--radius-medium);
+  border: 1px dashed var(--rose);
+}
+
+.counter-label {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.days-counter {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #d46a7a;
+  margin: 0.5rem 0;
+}
+
+.counter-sublabel {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+.farewell-message {
+  font-style: italic;
+  margin: 1.2rem 0;
+  line-height: 1.6;
+  color: var(--text-medium);
+}
+
+.shooting-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+}
+
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.8), transparent);
+  animation: shoot 1.5s linear infinite;
+  opacity: 0;
+}
+
+/* --- Página de tulipanes --- */
+.tulip-content {
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tulip-message {
+  background: var(--glass-bg-strong);
+  padding: 1.5rem;
+  max-width: 500px;
+}
+
+.garden-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(200, 230, 200, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 220, 220, 0.3) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.petals-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  font-size: 20px;
+  animation: fallPetal 8s linear infinite;
+  opacity: 0.7;
+}
+
+.flower-pot-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.tulips-garden {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: -5px;
+  z-index: 2;
+  min-height: 200px;
+}
+
+.tulip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: growTulip 0.8s ease-out forwards;
+  transform-origin: bottom center;
+}
+
+.tulip-bloom {
+  font-size: 3.5rem;
+  transition: var(--transition-bounce);
+  cursor: pointer;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+}
+
+.tulip-bloom:hover {
+  transform: scale(1.2) rotate(-5deg);
+  filter: drop-shadow(0 8px 15px rgba(0,0,0,0.2));
+}
+
+.tulip-stem {
+  width: 4px;
+  height: 60px;
+  background: linear-gradient(to bottom, #4a7c4f, #2d5a2e);
+  border-radius: 2px;
+  margin-top: -5px;
+}
+
+.tulip-leaf {
+  position: absolute;
+  font-size: 1.5rem;
+  transform: rotate(-30deg);
+  color: #4a7c4f;
+}
+
+.soil {
+  width: 180px;
+  height: 25px;
+  background: linear-gradient(to bottom, #5d4037, #4e342e);
+  border-radius: 50%;
+  margin-top: -10px;
+  z-index: 1;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.flower-pot {
+  width: 160px;
+  position: relative;
+  z-index: 3;
+}
+
+.pot-rim {
+  width: 170px;
+  height: 15px;
+  background: linear-gradient(to bottom, #d4956b, #c1784d);
+  border-radius: 8px;
+  margin-left: -5px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.pot-body {
+  width: 160px;
+  height: 90px;
+  background: linear-gradient(135deg, #d4956b, #b8683c);
+  clip-path: polygon(10% 0%, 90% 0%, 80% 100%, 20% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.pot-text {
+  font-family: var(--font-script);
+  color: #fff5e6;
+  font-size: 1.2rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.pot-base {
+  width: 130px;
+  height: 12px;
+  background: #a55d3a;
+  border-radius: 6px;
+  margin: 0 auto;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+}
+
+.tulip-messages {
+  margin-top: 0.5rem;
+}
+
+.flower-message {
+  font-family: var(--font-script);
+  font-size: 1.2rem;
+  color: #6d5d5e;
+  animation: fadeIn 1s ease;
+  transition: var(--transition-medium);
+}
+
+/* --- Canvas galaxia --- */
+#galaxyCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+/* --- Partículas mágicas --- */
+.magic-particle {
+  position: fixed;
+  z-index: 200;
+  font-size: 24px;
+  animation: floatUp 2s forwards;
+  pointer-events: none;
+}
+
+.water-drop {
+  position: absolute;
+  font-size: 14px;
+  animation: waterDrop 1.5s ease-out forwards;
+  pointer-events: none;
+  color: #64b5f6;
+}
+
+/* --- Animaciones --- */
+@keyframes floatParticle {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0.15; }
+  50% { transform: translateY(-30px) rotate(8deg); opacity: 0.35; }
+  100% { transform: translateY(0px) rotate(0deg); opacity: 0.15; }
+}
+
+@keyframes floatHeart {
+  0% { top: 110%; opacity: 0; transform: translateX(0) rotate(0deg); }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.6; }
+  100% { top: -10%; opacity: 0; transform: translateX(40px) rotate(20deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+
+@keyframes softGlow {
+  0% { box-shadow: 0 10px 30px rgba(255, 192, 203, 0.2); }
+  100% { box-shadow: 0 20px 40px rgba(255, 182, 193, 0.4); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes twinkleFast {
+  0% { opacity: 0.4; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-80px) scale(0.5); opacity: 0; }
+}
+
+@keyframes shoot {
+  0% { transform: translateX(0) translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateX(-300px) translateY(400px); opacity: 0; }
+}
+
+@keyframes fallPetal {
+  0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes growTulip {
+  0%   { transform: scaleY(0) translateY(0); opacity: 0; }
+  60%  { opacity: 1; }
+  100% { transform: scaleY(1) translateY(0); opacity: 1; }
+}
+
+@keyframes waterDrop {
+  0% { transform: translateY(-20px); opacity: 1; }
+  100% { transform: translateY(80px); opacity: 0; }
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .music-control-wrapper {
+    top: 10px;
+    right: 10px;
+    padding: 8px 14px;
+    gap: 6px;
+  }
+  
+  .music-text {
+    font-size: 0.75rem;
+  }
+  
+  .glass {
+    padding: 1.8rem 1.2rem;
+    border-radius: var(--radius-medium);
+  }
+  
+  .title {
+    font-size: 2.4rem;
+  }
+  
+  .question-title {
+    font-size: 1.8rem;
+  }
+  
+  .final-title {
+    font-size: 2.2rem;
+  }
+  
+  .tulip-title {
+    font-size: 2rem;
+  }
+  
+  .envelope {
+    width: 250px;
+    height: 180px;
+  }
+  
+  .tulip-bloom {
+    font-size: 2.5rem;
+  }
+  
+  .flower-pot {
+    width: 130px;
+  }
+  
+  .pot-body {
+    width: 130px;
+    height: 75px;
+  }
+  
+  .pot-rim {
+    width: 140px;
+  }
+  
+  .pot-base {
+    width: 105px;
+  }
+  
+  .soil {
+    width: 150px;
+  }
+  
+  .buttons-row {
+    gap: 15px;
+  }
+  
+  .btn-elegant {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .title {
+    font-size: 2rem;
+  }
+  
+  .envelope {
+    width: 220px;
+    height: 155px;
+  }
+  
+  .carta-text {
+    font-size: 0.8rem;
+  }
+  
+  .tulip-bloom {
+    font-size: 2rem;
+  }
+}
+/* =============================================
+   MEJORAS JARDÍN DE TULIPANES
+   ============================================= */
+
+/* Escena del jardín */
+.garden-scene {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: visible;
+  box-shadow: 0 20px 50px rgba(80,120,80,0.18);
+  min-height: 310px;
+  background: transparent;
+}
+
+.garden-sky {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: linear-gradient(180deg,
+    #b8e4f9 0%,
+    #d8f4ec 45%,
+    #c8e6a8 45%,
+    #7aab6e 100%);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Tulipanes SVG */
+.tulips-garden {
+  display: flex;
+  align-items: flex-end;   /* BASE EN EL SUELO */
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 16px;
+  position: relative;
+  z-index: 2;
+  min-height: 210px;
+}
+
+.tulip-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  /* Crecer desde la base hacia arriba */
+  animation: growTulip 0.65s cubic-bezier(0.34,1.45,0.64,1) both;
+  transform-origin: bottom center;
+}
+
+.tulip-wrap:hover .tulip-svg {
+  animation: tulipSway 1.4s ease-in-out infinite;
+}
+
+.tulip-wrap.tulip-clicked .tulip-svg {
+  animation: tulipBounce 0.55s cubic-bezier(0.68,-0.55,0.27,1.55) forwards;
+}
+
+.tulip-svg {
+  transition: filter 0.4s ease;
+  transform-origin: bottom center;
+  display: block;
+  line-height: 0;
+}
+
+.tulip-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.85);
+  background: rgba(255,248,250,0.97);
+  border: 1.5px solid #ffb3c6;
+  border-radius: 14px;
+  padding: 7px 13px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9c4b5c;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 4px 16px rgba(180,100,120,0.18);
+  z-index: 20;
+}
+
+.tulip-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #ffb3c6;
+}
+
+.tulip-wrap:hover .tulip-tooltip,
+.tulip-wrap.tulip-clicked .tulip-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Tierra y pasto */
+.garden-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.garden-ground {
+  position: relative;
+  z-index: 3;
+  margin-top: -2px;
+  width: 100%;
+}
+
+.grass-row {
+  height: 28px;
+  background: linear-gradient(180deg, #7aab6e 0%, #5a8c4e 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.grass-row::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: 0; right: 0;
+  height: 16px;
+  background: radial-gradient(ellipse 10px 10px at 50% 100%, #7aab6e 45%, transparent 50%);
+  background-size: 18px 100%;
+  background-repeat: repeat-x;
+}
+
+/* Maceta rediseñada */
+.flower-pot {
+  width: 150px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 4;
+}
+
+.pot-rim {
+  width: 162px;
+  height: 16px;
+  background: linear-gradient(135deg, #e8a87c, #c97a48);
+  border-radius: 10px 10px 4px 4px;
+  margin-left: -6px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.22), inset 0 2px 4px rgba(255,255,255,0.2);
+}
+
+.pot-body {
+  width: 150px;
+  height: 88px;
+  background: linear-gradient(135deg, #e8a87c 0%, #c97a48 60%, #a85c30 100%);
+  clip-path: polygon(8% 0%, 92% 0%, 82% 100%, 18% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 6px 18px rgba(0,0,0,0.18), 2px 4px 12px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.pot-body::after {
+  content: '';
+  position: absolute;
+  top: 10px; left: 18px;
+  width: 28px; height: 60px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  transform: rotate(-10deg);
+}
+
+.pot-text {
+  font-family: 'Dancing Script', cursive;
+  color: #fff5e6;
+  font-size: 1.15rem;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+  letter-spacing: 0.5px;
+}
+
+.pot-base {
+  width: 122px;
+  height: 13px;
+  background: linear-gradient(135deg, #a85c30, #8a4a22);
+  border-radius: 6px;
+  margin: 0 auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.28);
+}
+
+/* Lluvia */
+.rain-drop {
+  position: fixed;
+  top: -20px;
+  width: 2px;
+  height: 18px;
+  background: linear-gradient(to bottom, rgba(120,200,255,0.9), rgba(100,180,255,0.4));
+  border-radius: 2px;
+  animation: rainFall linear both;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@keyframes rainFall {
+  0%   { transform: translateY(0) rotate(8deg); opacity: 0.9; }
+  100% { transform: translateY(110vh) rotate(8deg); opacity: 0.1; }
+}
+
+/* Animaciones nuevas de tulipán */
+@keyframes tulipSway {
+  0%,100% { transform: rotate(0deg); }
+  25%      { transform: rotate(4deg); }
+  75%      { transform: rotate(-4deg); }
+}
+
+@keyframes tulipBounce {
+  0%   { transform: scale(1) rotate(0deg); }
+  30%  { transform: scale(1.25) rotate(-8deg); }
+  60%  { transform: scale(0.95) rotate(5deg); }
+  100% { transform: scale(1.08) rotate(0deg); }
+}
+
+/* Mensajes tulipán */
+.tulip-messages {
+  margin: 0.8rem 0 0.2rem;
+  min-height: 40px;
+  text-align: center;
+}
+
+.flower-message {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.3rem;
+  color: #5c6e4e;
+  animation: fadeIn 1s ease;
+  transition: all 0.4s ease;
+}
+
+/* Responsive tulipanes */
+@media (max-width: 500px) {
+  .garden-scene { min-height: 260px; }
+  .tulips-garden { gap: 2px; padding: 0 8px; min-height: 180px; }
+  .flower-pot { width: 120px; }
+  .pot-body { width: 120px; height: 72px; }
+  .pot-rim { width: 132px; }
+  .pot-base { width: 98px; }
+  .tulip-tooltip { font-size: 0.7rem; padding: 5px 10px; white-space: normal; max-width: 110px; text-align:center; }
+  .flower-message { font-size: 1.1rem; }
+}
+
+/* =============================================
+   MENÚ HAMBURGUESA
+   ============================================= */
+
+.hamburger-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1100;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: var(--transition-medium);
+  padding: 0;
+}
+.hamburger-btn:hover {
+  box-shadow: var(--shadow-medium);
+  transform: scale(1.08);
+}
+.hamburger-btn span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text-rose);
+  border-radius: 2px;
+  transition: var(--transition-medium);
+}
+.hamburger-btn.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger-btn.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger-btn.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Overlay oscuro */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(60, 30, 35, 0.38);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 1050;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.nav-overlay.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Drawer lateral */
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 270px;
+  max-width: 82vw;
+  background: linear-gradient(160deg, #fff0f5 0%, #fce4ec 50%, #fdf3f6 100%);
+  z-index: 1200;
+  transform: translateX(-100%);
+  transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 6px 0 30px rgba(180, 100, 120, 0.18);
+  display: flex;
+  flex-direction: column;
+  padding-top: 80px;
+  overflow: hidden;
+}
+.nav-drawer::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(252,200,216,0.5) 0%, transparent 70%);
+  pointer-events: none;
+}
+.nav-drawer::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(248,197,220,0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+.nav-drawer.open {
+  transform: translateX(0);
+}
+
+.nav-drawer-header {
+  padding: 0 24px 20px;
+  border-bottom: 1px solid rgba(248,200,216,0.6);
+  margin-bottom: 8px;
+}
+.nav-drawer-title {
+  font-family: var(--font-romantic);
+  font-size: 1.55rem;
+  color: var(--text-warm);
+  font-weight: 500;
+}
+.nav-drawer-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.nav-menu {
+  list-style: none;
+  padding: 0 12px;
+  flex: 1;
+}
+.nav-menu li {
+  margin-bottom: 4px;
+}
+.nav-menu a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: var(--radius-medium);
+  text-decoration: none;
+  color: var(--text-medium);
+  font-family: var(--font-modern);
+  font-weight: 500;
+  font-size: 0.97rem;
+  transition: var(--transition-fast);
+  position: relative;
+}
+.nav-menu a:hover,
+.nav-menu a.active {
+  background: rgba(252, 200, 216, 0.4);
+  color: var(--text-rose);
+}
+.nav-menu a.active {
+  background: rgba(252, 180, 200, 0.55);
+  font-weight: 600;
+}
+.nav-menu a.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 3px;
+  background: var(--coral);
+  border-radius: 0 3px 3px 0;
+}
+.nav-menu-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fbd5e2, #f7bac9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--text-rose);
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(230,140,160,0.2);
+}
+.nav-menu a:hover .nav-menu-icon,
+.nav-menu a.active .nav-menu-icon {
+  background: linear-gradient(135deg, #f7bac9, #f090a0);
+  color: white;
+}
+
+.nav-drawer-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(248,200,216,0.5);
+  font-family: var(--font-script);
+  font-size: 1rem;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .hamburger-btn { top: 12px; left: 12px; width: 42px; height: 42px; }
+}

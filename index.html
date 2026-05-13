@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Para Liz ✨💖</title>
+  
+  <!-- Fuentes románticas/modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Menú hamburguesa -->
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <nav class="nav-drawer" id="navDrawer">
+    <div class="nav-drawer-header">
+      <div class="nav-drawer-title">✨ Para Liz 💖</div>
+      <div class="nav-drawer-subtitle">Navega entre las páginas</div>
+    </div>
+    <ul class="nav-menu">
+    <li>
+      <a href="index.html" class="active">
+        <span class="nav-menu-icon"><i class="fas fa-home"></i></span>
+        🏠 Inicio
+      </a>
+    </li>
+    <li>
+      <a href="pregunta.html">
+        <span class="nav-menu-icon"><i class="fas fa-question-circle"></i></span>
+        💭 La pregunta
+      </a>
+    </li>
+    <li>
+      <a href="carta.html">
+        <span class="nav-menu-icon"><i class="fas fa-envelope-heart"></i></span>
+        💌 Mi carta
+      </a>
+    </li>
+    <li>
+      <a href="final.html">
+        <span class="nav-menu-icon"><i class="fas fa-stars"></i></span>
+        🌌 Para siempre
+      </a>
+    </li>
+    <li>
+      <a href="tulipanes.html">
+        <span class="nav-menu-icon"><i class="fas fa-seedling"></i></span>
+        🌷 Tu jardín
+      </a>
+    </li>
+    </ul>
+    <div class="nav-drawer-footer">Hecho con todo el cariño 🌸</div>
+  </nav>
+
+
+  <!-- Fondo de partículas animadas -->
+  <div class="particles-container" id="particlesContainer"></div>
+  
+  <!-- Corazones flotantes decorativos -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- Control de música -->
+  <div class="music-control-wrapper">
+    <button id="musicToggle" class="music-btn" aria-label="Pausar o reproducir música">
+      <i class="fas fa-music"></i>
+    </button>
+    <span class="music-text">✨ Esto es para ti, bonita 💖 ✨</span>
+  </div>
+
+  <!-- Reproductor de audio -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Contenedor principal -->
+  <main id="app">
+    <!-- Pestaña 1: Bienvenida -->
+    <section class="tab-section active" id="welcomeSection">
+      <div class="tab-content">
+        <div class="message-box glass">
+          <div class="moon-icon">
+            <i class="fas fa-moon"></i>
+          </div>
+          
+          <h1 class="title">Hola, Liz <span class="sparkle">🌙</span></h1>
+          
+          <div class="divider">
+            <span>✧</span>
+          </div>
+          
+          <p class="intro-text">
+            A veces la vida te sorprende de la forma más inesperada.<br>
+            Te conocí de manera virtual y, en poco tiempo, te volviste alguien muy especial.<br>
+            Hablar contigo me hace sentir una felicidad tranquila, de esas que no necesitan ruido.<br>
+            Tu presencia transmite una paz que ilumina mis días grises.<br>
+            Hoy quiero compartir contigo algo muy bonito...
+          </p>
+          
+          <button class="btn-elegant continue-btn" id="goToQuestion">
+            <i class="fas fa-heart"></i> Quiero mostrarte algo <i class="fas fa-heart"></i>
+          </button>
+          
+          <div class="floating-emojis">
+            <span>💕</span>
+            <span>✨</span>
+            <span>🌸</span>
+            <span>💖</span>
+            <span>🦋</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
